@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?debug
+Disallow: /*&debug
+
+Sitemap: https://basuragdl.tocaltepetl.org/sitemap.xml

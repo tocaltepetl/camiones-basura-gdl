@@ -561,3 +561,21 @@ horas siguen saliendo de las 6 semanas, no de ese día.
 ### Cómo revertir
 Quitar el botón de la página y el workflow. Lo publicado en
 `horarios/` del bucket se puede borrar sin afectar al grabador ni al sitio.
+
+## Buscadores: sitemap, robots y canonical (2026-12-08)
+El sitio no aparecía en buscadores: no había `noindex` ni `Disallow`, pero
+tampoco `sitemap.xml` ni `<link rel="canonical">`.
+
+- `public/robots.txt`: permite todo salvo `/api/` (el Worker) y las vistas de
+  depuración (`?debug`), y apunta al sitemap. Cloudflare antepone sus
+  comentarios de *content signals*; está bien.
+- `public/sitemap.xml`: solo `https://basuragdl.tocaltepetl.org/` (es la única
+  página; `?horario` y `?exige` son vistas de la misma). Sin `<lastmod>`, para
+  que no se quede viejo.
+- `index.html`: `<link rel="canonical">` igual a `og:url`.
+- Los archivos estáticos no pasan por el Worker (`run_worker_first` solo cubre
+  `/api/*`), así que se sirven tal cual.
+- `datos.basuragdl.tocaltepetl.org` (bucket R2 del grabador: archivos crudos
+  `.gz` e índice) no se toca: son datos, no páginas para buscadores.
+- El alta en Google Search Console y Bing Webmaster Tools la hace el
+  mantenedor con su cuenta (propiedad de dominio `tocaltepetl.org`).
