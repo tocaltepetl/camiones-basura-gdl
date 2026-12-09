@@ -1,6 +1,7 @@
 # Vista previa de los PR que vienen de ramas de este repo: sube una versión del
 # Worker que NO toca producción y comenta su URL en el PR.
-# Los PR desde forks no tienen acceso al token; ver vista-previa-fork.yml.
+# Los PR desde forks no tienen acceso al token y no reciben vista previa: GitHub
+# bloquea pull_request_target en repos públicos (se quitó vista-previa-fork.yml).
 name: Vista previa
 on:
   pull_request:
