@@ -186,7 +186,7 @@ Nada se despliega desde una computadora. Workflows en `.github/workflows/`:
 |---|---|---|
 | `pr-titulo.yml` | PR abierto o editado | Exige título Conventional Commits. |
 | `vista-previa.yml` | PR desde una rama del repo | `wrangler versions upload --preview-alias pr-N` (no toca producción) y comenta la URL. |
-| `vista-previa-fork.yml` | PR desde un fork | Sin secretos ni checkout del fork (`pull_request_target`): comenta un enlace de raw.githack.com al commit. |
+| ~~`vista-previa-fork.yml`~~ | PR desde un fork | Se quitó el 2026-12-08: GitHub bloquea `pull_request_target` en repos públicos y fallaba al arrancar en cada PR. Los PR desde forks no tienen vista previa. |
 | `release.yml` | Push a `main` | Calcula la versión; si hay, espera **aprobación manual** en `production`, despliega y crea tag y Release. (Hasta la 0.1.0 usaba release-please; ver abajo.) |
 | `desplegar.yml` | Manual con un tag | `wrangler deploy` del tag, con aprobación en `production`. Sirve para volver a una versión anterior. |
 
